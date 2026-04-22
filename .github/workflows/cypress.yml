@@ -1,0 +1,59 @@
+name: Cypress Tests
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cypress-run:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - { name: "Auth",     spec: "cypress/e2e/auth.cy.js" }
+          - { name: "Products", spec: "cypress/e2e/products.cy.js" }
+          - { name: "Cart",     spec: "cypress/e2e/cart.cy.js" }
+          - { name: "Checkout", spec: "cypress/e2e/checkout.cy.js" }
+          - { name: "API",      spec: "cypress/e2e/api/**/*.cy.js" }
+
+    name: ${{ matrix.suite.name }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Cypress – ${{ matrix.suite.name }}
+        uses: cypress-io/github-action@v6
+        with:
+          browser: chrome
+          spec: ${{ matrix.suite.spec }}
+        env:
+          CYPRESS_BASE_URL: https://automationexercise.com
+
+      - name: Upload screenshots on failure
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshots-${{ matrix.suite.name }}
+          path: cypress/screenshots
+          retention-days: 7
+
+      - name: Upload videos on failure
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: videos-${{ matrix.suite.name }}
+          path: cypress/videos
+          retention-days: 7

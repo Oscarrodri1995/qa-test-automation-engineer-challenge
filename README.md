@@ -1,113 +1,132 @@
-# 🧪 QA / Test Automation Engineer Challenge – Choose Your Test
+# QA Automation Challenge – NaNLABS
 
-Welcome to the **QA / Test Automation Engineer Challenge!** 🔍🧼
-This challenge is designed to evaluate your ability to test modern web applications with a strong focus on **automation, coverage, and clarity**.
-
-## 🎯 Context
-
-At NaNLABS, we believe **quality is a shared responsibility**—but we count on QA engineers to lead the way. We want to see how you approach building a **realistic and maintainable test strategy**, especially in modern JavaScript environments.
-
-Your task is to **design and implement an end-to-end test suite** using a tool like **Cypress** (preferred) to automate UI and API flows. You’ll be working with a real or realistic frontend page and API.
+End-to-end automated test suite built with **Cypress** against [automationexercise.com](https://automationexercise.com).
 
 ---
 
-## 🕹 Choose Your Page to Test
+## Why automationexercise.com?
 
-You may test **any of the following public pages**. Choose one and briefly explain why you picked it.
-
-### ✅ Suggested Test Pages
-
-Choose a known test site such as:
-
-- [https://demoqa.com](https://demoqa.com)
-- [https://the-internet.herokuapp.com](https://the-internet.herokuapp.com)
-- [https://automationexercise.com](https://automationexercise.com)
-
-Focus on testing a **specific user flow** (e.g., form submission, login process, navigation, or data filtering) using **Cypress or another modern test automation framework**.
-
-> [!NOTE]
-> You can choose a different public test site if you prefer—just make sure it’s stable, accessible, and has a clear user flow to automate.
+It offers a realistic e-commerce flow (registration, login, product catalog, cart, checkout) backed by a public REST API — perfect for combining UI and API test strategies in a single suite.
 
 ---
 
-## 📦 Deliverables
+## Tech Stack
 
-> 📥 **Your submission must be a Pull Request that includes:**
+| Tool | Purpose |
+|---|---|
+| **Cypress 15** | E2E + API testing framework |
+| **JavaScript (CommonJS)** | Test implementation |
+| **Page Object Model** | Test maintainability |
+| **GitHub Actions** | CI/CD pipeline |
 
-- A folder with your automated test suite.
-- A `README.md` that describes:
+---
 
-  - What tool you used and why.
-  - How to run the tests locally.
-  - What the tests cover and what could be improved with more time.
+## Project Structure
 
-- Bonus (if API testing): include a few **Postman**, **Swagger**, or **Cypress API tests** that complement your UI flows.
-- Bonus (if exploratory): include an optional **manual test plan or checklist** with potential corner cases or exploratory notes.
-
-> [!TIP]
-> You may use GitHub Actions or other CI tools to show test automation in action, but this is not required.
-
-## 🧪 Suggested Folder Structure
-
-```txt
-/
+```
 ├── .github/
 │   └── workflows/
-├── tests/
-│   └── e2e/
-│       └── [your_test_file].spec.js
+│       └── cypress.yml          # CI pipeline (matrix per suite)
+├── cypress/
+│   ├── e2e/
+│   │   ├── auth.cy.js           # Registration, login, logout
+│   │   ├── products.cy.js       # Listing, search, filters, detail
+│   │   ├── cart.cy.js           # Add, remove, cart state
+│   │   ├── checkout.cy.js       # Guest redirect, full checkout
+│   │   └── api/
+│   │       └── api.cy.js           # Products, Brands & Login API
+│   ├── fixtures/
+│   │   ├── users.json           # User templates & payment data
+│   │   └── products.json        # Search terms & filter values
+│   └── support/
+│       ├── commands.js          # Custom Cypress commands
+│       ├── e2e.js               # Global setup
+│       └── pages/               # Page Object Model
+│           ├── HomePage.js
+│           ├── LoginPage.js
+│           ├── SignupPage.js
+│           ├── ProductsPage.js
+│           ├── CartPage.js
+│           └── CheckoutPage.js
 ├── docs/
-│   └── TESTING_PLAN.md (optional)
-├── cypress.config.js (if using Cypress)
-├── README.md
-└── ...
+│   └── TESTING_PLAN.md          # Manual test plan & exploratory notes
+├── cypress.config.js
+├── package.json
+└── README.md
 ```
 
-## 🌟 Nice to Have
+---
 
-> 💡 **Bonus Points For:**
+## How to Run Locally
 
-- Testing across **multiple screen sizes** or devices (mobile, tablet, desktop).
-- Including **edge cases and failure handling** in your tests.
-- Including **basic test coverage metrics**.
-- Including **Postman or Swagger** examples for REST API validation.
-- Using **GitHub Actions or any CI** to run the tests on pull request.
-- Including tests that validate behavior after state changes or updates (e.g., after clicking a button, submitting a form).
+### 1. Install dependencies
+```bash
+npm install
+```
 
-> [!TIP]
-> Want extra inspiration? Check out our **[Awesome NaNLABS repository](https://github.com/nanlabs/awesome-nan)** for tips on structure, testing tools, and automation examples.
+### 2. Open Cypress GUI (interactive)
+```bash
+npm run cy:open
+```
 
-## 🧪 Submission Guidelines
+### 3. Run all tests headlessly
+```bash
+npm run cy:run
+```
 
-> 📌 **Follow these steps to submit your solution:**
+### 4. Run a specific suite
+```bash
+npm run cy:run:auth        # Authentication tests
+npm run cy:run:products    # Product tests
+npm run cy:run:cart        # Cart tests
+npm run cy:run:checkout    # Checkout tests
+npm run cy:run:api         # All API tests
+```
 
-1. **Fork this repository.**
-2. **Create a feature branch** with your test suite.
-3. **Commit your changes** with clear messages.
-4. **Open a Pull Request** following the provided template.
-5. **We’ll review and provide feedback.**
+---
 
-## ✅ Evaluation Criteria
+## Test Coverage
 
-> 🔍 **What we’ll be looking at:**
+### UI Tests (~20 scenarios)
 
-- Coverage and clarity of your test strategy.
-- Use of best practices in test structure and tool usage.
-- Automation quality and ability to debug failing tests.
-- Clarity of README and instructions.
-- Proactive mindset: testing for edge cases, unexpected inputs, and accessibility.
+| Suite | Scenarios |
+|---|---|
+| **Auth** | Login/logout with valid credentials, error messages for wrong password and non-existent email, new user registration, duplicate email rejection |
+| **Products** | All-products page, product detail view, search by exact/broad term, empty search results, category filter, brand filter |
+| **Cart** | Empty cart state, add from listing, add from detail, remove item, add multiple products |
+| **Checkout** | Guest redirect to login, delivery address display, full order placement with payment |
 
-## 💬 Final Notes
+### API Tests (4 scenarios)
 
-> [!TIP]
-> Don’t overthink it—we care more about how you think than about perfection!
+| Suite | Scenarios |
+|---|---|
+| **API** | GET productsList → 200, GET brandsList → 200, POST verifyLogin con credenciales válidas → 200, POST verifyLogin con credenciales inválidas → 403 |
 
-A few tips:
+---
 
-- Pick something you're comfortable with or excited to try.
-- Make your tests easy to read, run, and maintain.
-- Call out assumptions or tradeoffs in your README.
+## Design Decisions
 
-## 🏁 Good luck and happy testing
+- **Page Object Model**: each page has a dedicated class exposing fluent-chainable methods; test files are kept free of selectors.
+- **`cy.session()`**: login sessions are cached across tests in the same spec, cutting repeated UI logins.
+- **Programmatic user lifecycle**: test accounts are created via `POST /api/createAccount` before each suite and deleted via `DELETE /api/deleteAccount` after, keeping the remote state clean.
+- **Dynamic emails**: `Date.now()` suffix on every test email prevents collisions between parallel runs.
+- **`force: true` only where justified**: used only on product-card hover buttons where the overlay is CSS-only.
 
-If you have any questions, don’t hesitate to reach out. 🧪💬
+---
+
+## Possible Improvements
+
+- Add **Allure or Mochawesome** reporting for richer test output.
+- Expand **viewport testing** (mobile 375px, tablet 768px) using `cy.viewport()`.
+- Add **visual regression** snapshots with `cypress-image-diff`.
+- Expand checkout to cover invalid card inputs and form validation.
+- Add **accessibility checks** with `cypress-axe`.
+- Stub ad iframes to reduce flakiness on slow networks.
+
+---
+
+## CI / CD
+
+GitHub Actions runs each suite in parallel (matrix strategy) on every push to `main`/`develop` and on pull requests. Screenshots and videos are uploaded as artifacts on failure.
+
+See [.github/workflows/cypress.yml](.github/workflows/cypress.yml).

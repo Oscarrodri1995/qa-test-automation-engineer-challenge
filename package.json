@@ -1,0 +1,22 @@
+{
+  "name": "qa-challenge-nanlabs",
+  "version": "1.0.0",
+  "description": "QA Automation Challenge – NaNLABS using Cypress on automationexercise.com",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:e2e": "cypress run --spec 'cypress/e2e/*.cy.js'",
+    "cy:run:api": "cypress run --spec 'cypress/e2e/api/**/*.cy.js'",
+    "cy:run:auth": "cypress run --spec 'cypress/e2e/auth.cy.js'",
+    "cy:run:products": "cypress run --spec 'cypress/e2e/products.cy.js'",
+    "cy:run:cart": "cypress run --spec 'cypress/e2e/cart.cy.js'",
+    "cy:run:checkout": "cypress run --spec 'cypress/e2e/checkout.cy.js'"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^15.14.0"
+  }
+}

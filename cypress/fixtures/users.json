@@ -1,0 +1,31 @@
+{
+  "newUser": {
+    "name": "Automation Tester",
+    "firstName": "Automation",
+    "lastName": "Tester",
+    "password": "Test@12345",
+    "title": "Mr",
+    "birthDay": "15",
+    "birthMonth": "June",
+    "birthYear": "1990",
+    "company": "NaNLABS",
+    "address": "123 Test Avenue",
+    "address2": "Suite 10",
+    "country": "United States",
+    "state": "California",
+    "city": "Los Angeles",
+    "zipcode": "90001",
+    "mobile": "5551234567"
+  },
+  "invalidUser": {
+    "email": "nonexistent@fake.com",
+    "password": "WrongPass123"
+  },
+  "payment": {
+    "name": "Automation Tester",
+    "cardNumber": "4111111111111111",
+    "cvc": "123",
+    "expiryMonth": "12",
+    "expiryYear": "2030"
+  }
+}

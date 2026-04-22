@@ -1,0 +1,10 @@
+{
+"searchTermMultiple": "top",
+  "searchTermInvalid": "xyznotaproduct123",
+  "category": {
+    "main": "Women",
+    "sub": "Dress"
+  },
+  "brand": "Polo",
+  "firstProductId": 1
+}
